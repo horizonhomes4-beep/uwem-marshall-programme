@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mrs. Uwem Marshall – Celebration of Life</title>
+<meta name="description" content="In loving memory of Mrs. Uwem Marshall: order of events, biography, tributes, hymns and photo gallery. Read and leave a tribute.">
+<meta name="keywords" content="Uwem Marshall, Mrs. Uwem Marshall, celebration of life, obituary, funeral, tribute, in loving memory">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#0f2e27">
+<meta property="og:type" content="website"><meta property="og:title" content="Mrs. Uwem Marshall – Celebration of Life"><meta property="og:description" content="In loving memory of Mrs. Uwem Marshall: order of events, biography, tributes, hymns and photo gallery. Read and leave a tribute."><meta property="og:image" content="icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mrs. Uwem Marshall – Celebration of Life","description":"In loving memory of Mrs. Uwem Marshall: order of events, biography, tributes, hymns and photo gallery. Read and leave a tribute.","about":{"@type":"Person","name":"Uwem Marshall"}}</script>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://www.gstatic.com"><link rel="preload" as="image" href="uwem-portrait.webp"><link rel="preload" as="image" href="flowers.svg">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f6f1e6}</style><link rel="stylesheet" href="theme.css"></head><body class="site"><div id="bg"></div><header><div id="who"></div><span></span><button id="menu" aria-expanded="false">Menu</button></header><nav></nav><main></main><noscript><h1>Mrs. Uwem Marshall – Celebration of Life</h1><p>In loving memory of Mrs. Uwem Marshall: order of events, biography, tributes, hymns and photo gallery. Read and leave a tribute.</p></noscript><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="shared.js"></script><script src="theme.js"></script><script src="offline.js"></script><script>const card=(h,c="")=>`<section class="card ${c}">${h}</section>`;
+const initials=n=>String(n).replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>w&&!/^(mr|mrs|miss|ms|dr|rev|the|and)\.?$/i.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const letter=x=>card(`<p class="txt">${esc(x.text)}</p><h3>${esc(x.from)}</h3>`,"letter");
+const CHAPTER={order:"The service",biography:"Her life",family:"Those she leaves behind",hymns:"Songs of comfort",tributes:"Words from the heart",gallery:"Treasured moments",appreciation:"With gratitude"};
+const views={
+cover:d=>{const c=d.cover;return`<div class="hero"><div class="portrait"><div class="arch"><img class="photo" src="${src(c.portrait)}" alt="${esc(c.name)}"></div><img class="spray" src="flowers.svg" alt=""></div><div class="words"><p class="script">In loving memory</p><p class="kicker">${esc(c.heading)}</p><h1>${esc(c.name)}</h1><div class="years"><span>${esc(c.dates)}</span></div><p class="age">${esc(c.age)}</p><p class="message">${esc(c.message)}</p><p class="txt details">${esc(c.details)}</p><a class="btn" href="#order">View order of events</a><a class="btn ghost" href="#tributes">Leave a tribute</a></div></div>`},
+order:d=>`<ol class="timeline">${d.order.map(o=>`<li class="row"><b>${esc(o.time)}</b><span>${esc(o.item)}</span></li>`).join("")}</ol>`+card(`<p class="txt">${esc(d.officials)}</p>`,"center"),
+biography:d=>card(`<p class="txt story">${esc(d.biography)}</p>`),
+family:d=>d.family.map(g=>`<section class="group"><h3>${esc(g.title)}</h3><div class="people">${g.people.map(p=>`<div class="person">${p.photo?img(p.photo,"round",p.name):`<span class="round mono" aria-hidden="true">${esc(initials(p.name))}</span>`}<span>${esc(p.name)}</span></div>`).join("")}</div></section>`).join(""),
+hymns:d=>d.hymns.map((h,i)=>card(`<span class="num">Hymn ${i+1}</span><h3>${esc(h.title)}</h3><p class="txt">${esc(h.words)}</p>`,"hymn")).join(""),
+tributes:d=>d.tributes.map(letter).join(""),
+gallery:d=>`<div class="mosaic">${d.gallery.map(g=>`<figure tabindex="0">${img(g.photo,"",g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>`,
+appreciation:d=>card(`<p class="txt">${esc(d.appreciation)}</p><p class="script">With love, the family</p>`,"center thanks")};
+const nav=$("nav"),btn=$("#menu"),keys=Object.keys(NAV);
+const menu=o=>{nav.classList.toggle("open",o);btn.textContent=o?"Close":"Menu";btn.setAttribute("aria-expanded",o)};
+btn.onclick=()=>menu(!nav.classList.contains("open"));
+let shown="";
+function render(){const k=NAV[location.hash.slice(1)]?location.hash.slice(1):"cover",i=keys.indexOf(k),c=data.cover;
+nav.innerHTML=keys.map((x,n)=>`<a href="#${x}" style="--i:${n}" class="${x==k?"on":""}"${x==k?' aria-current="page"':""}>${NAV[x]}</a>`).join("");
+$("#who").innerHTML=img(c.frame);$("header span").textContent=c.name;document.title=c.name+" – "+NAV[k];
+$("#bg").style.backgroundImage=`url("${PICS[c.background]||c.background}")`;
+const link=(j,l)=>keys[j]?`<a href="#${keys[j]}"><small>${l}</small>${NAV[keys[j]]}</a>`:"<i></i>";
+const page=(k=="cover"?"":`<div class="title"><p class="script">${CHAPTER[k]}</p><h2>${NAV[k]}</h2></div>`)+views[k](data)+`<div class="pager">${link(i-1,"Previous")}${link(i+1,"Next")}</div>`;
+// Redraw only when something changed, so animations do not restart
+if(page!==shown){shown=page;main.className=k;main.innerHTML=page}}
+let turning;
+onhashchange=()=>{menu(false);clearTimeout(turning);main.classList.add("leaving");
+turning=setTimeout(()=>{render();main.classList.remove("leaving");scrollTo({top:0,behavior:"instant"})},matchMedia("(prefers-reduced-motion:reduce)").matches?0:380)};
+onkeydown=e=>{if(e.key=="Escape")menu(false)};
+if(live)db.ref("programme").on("value",s=>{if(s.exists())data=fix(DEF,s.val());render()},e=>alert("Could not load: "+e.message));
+render();
+// Visitor tributes
+let guests={},draft={from:"",text:""};
+const list=()=>Object.values(guests).reverse().map(letter).join("");
+const official=views.tributes;
+views.tributes=d=>card(`<h3>Write a tribute</h3><input id="tn" maxlength="100" placeholder="Your name" aria-label="Your name"><textarea id="tt" maxlength="5000" rows="5" placeholder="Your tribute to her" aria-label="Your tribute"></textarea><button id="post">Publish tribute</button><p id="ts" role="status"></p>`,"form")+`<div id="guests">${list()}</div>`+official(d);
+// Music: an uploaded song, or a soft instrumental of Amazing Grace (public domain)
+let ready=!live,on=false,ac,timer,player,current;
+try{on=localStorage.getItem("mute")!="1"}catch{on=true}
+const mb=document.createElement("button");mb.id="music";document.body.append(mb);
+const TUNE="392:1 523:2 659:.5 523:.5 659:2 587:1 523:2 440:1 392:2 392:1 523:2 659:.5 523:.5 659:2 587:.5 659:.5 784:3 659:1 784:1.5 659:.5 784:.5 659:.5 523:2 392:1 440:1.5 523:.5 523:.5 440:.5 392:2 392:1 523:2 659:.5 523:.5 659:2 587:1 523:4".split(" ").map(n=>n.split(":").map(Number));
+function tune(){let t=ac.currentTime+.1;for(const[f,b]of TUNE){const d=b*.75,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.12);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d}timer=setTimeout(tune,(t-ac.currentTime+2)*1000)}
+function stop(){clearTimeout(timer);ac?.close();ac=null;player?.pause()}
+const playing=()=>player?!player.paused:ac?.state=="running";
+const label=()=>mb.textContent=on&&playing()?"♫ Mute music":"♪ Play music";
+function start(){if(!on||!ready)return label();
+if(current){player||(player=new Audio(current),player.loop=true,player.volume=.2);player.play().then(label,label)}
+else{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=label;tune()}ac.resume().then(label)}label()}
+mb.onclick=()=>{on=!(on&&playing());try{localStorage.setItem("mute",on?"0":"1")}catch{}if(on)start();else{stop();player=null;label()}};
+// Browsers may block sound until the first tap
+for(const e of["click","keydown"])addEventListener(e,v=>{if(v.target!=mb&&on&&!playing())start()});
+const draw=render;
+render=()=>{draw();if($("#tn")){for(const[id,k]of[["#tn","from"],["#tt","text"]]){$(id).value=draft[k];$(id).oninput=e=>draft[k]=e.target.value}
+$("#post").disabled=false;
+$("#post").onclick=async()=>{const from=draft.from.trim(),text=draft.text.trim(),st=m=>$("#ts")&&($("#ts").textContent=m);if(!from||!text)return st("Please add your name and your tribute.");
+$("#post").disabled=true;st("Publishing…");try{if(live)await db.ref("guestTributes").push({from,text});else{guests[Date.now()]={from,text};localStorage.setItem("guests",JSON.stringify(guests))}draft={from:"",text:""};render();st("Your tribute is published. Thank you.")}catch(e){st("Not published: "+e.message);$("#post").disabled=false}}}
+if(ready&&current!==data.music){current=data.music;stop();player=null;start()}};
+if(live){db.ref("guestTributes").on("value",s=>{guests=s.val()||{};if($("#guests"))$("#guests").innerHTML=list()});db.ref("programme").once("value").then(()=>{ready=true;render()},()=>{ready=true;render()})}
+else try{guests=JSON.parse(localStorage.getItem("guests"))||{}}catch{}
+label();render();
+</script></body></html>
